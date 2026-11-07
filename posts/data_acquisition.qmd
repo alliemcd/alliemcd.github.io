@@ -1,0 +1,217 @@
+---
+title: "Does Icing the Kicker Work?"
+author: "Allie McDonald"
+date: 2026-11-10
+categories: [data curation, NFL]
+format:
+  html:
+    toc: true
+jupyter: python3
+execute:
+  echo: false
+  warning: false
+---
+
+## Motivation and question
+
+It's a fall weekend, so naturally my sister, Audrey, and I are watching football. With under two minutes remaining in the game, the offense drives down the field to set up a game winning field goal. As the kicker takes the field, the defensive team calls a timeout. This is classically known as "icing the kicker" or giving the kicker extra time to think about the weight of his kick. The opposing coach hopes that this will cause just enough of a mental shift to make a routine a little bit more difficult for the kicker to knock the ball through the uprights. As we watch the kicker take a few warm up kicks, my sister Audrey remarks, "Does icing the kicker actually work?". We don't see a coach using one of their timeouts to ice the kicker in every game, but we do see it. Is there any evidence that it actually impacts the kick? The question explored in this analysis is "Does icing a kicker impact the probability of the field goal being converted?". Icing the kicker is defined in this analysis as a timeout called by the defensive team immediately preceding a field goal attempt.
+
+## Data source and ethical considerations
+
+The data used in this analysis is from the `nflverse`, a complete play by play and other data from all NFL games. `nflverse` is hosted in a public GitHub and is a community project. `nflreadpy` is a python package created by `nflverse` to deliver the NFL data directly.
+
+## How I curated the dataset
+
+`nflverse` contains extremely dense and extensive data, including play-by-play data for every NFL game. For this analysis, I focused on the 10 seasons from 2016 through 2025.
+
+I selected variables that describe each game and play, the teams involved, the kicker, the kick distance and result, and the game situation. I also kept weather and stadium variables, including wind, temperature, roof, and weather conditions, so I could compare kicks in similar circumstances. After sorting the plays within each game, I kept only field goal attempts. The final dataset has one row per attempt.
+
+I defined a defensive timeout before a kick as a timeout recorded on the play immediately before the field goal, taken by the team defending against the kick. In the data, I compared the previous play’s timeout_team with the field goal attempt’s defteam. If they matched, I marked the attempt as having a defensive timeout before it. This is my working definition of “icing the kicker”; the data show which team took the timeout, but not why they took it.
+
+The code and analysis are in my separate data repository: https://github.com/alliemcd/data_acquisition_blog/tree/main/data
+
+## Dataset overview
+
+```{python}
+import pandas as pd
+import matplotlib.pyplot as plt
+from matplotlib.ticker import PercentFormatter
+from IPython.display import display
+
+# These are small, precomputed outputs from the data repository.
+DATA_URL = "https://raw.githubusercontent.com/alliemcd/data_acquisition_blog/main/data"
+
+overall = pd.read_csv(f"{DATA_URL}/overall_summary.csv")
+by_group = pd.read_csv(
+    f"{DATA_URL}/summary_by_comparison_group.csv"
+)
+matched = pd.read_csv(
+    f"{DATA_URL}/matched_circumstances.csv"
+)
+
+# Read only the numeric columns needed for the descriptive statistics.
+numeric = pd.read_csv(
+    f"{DATA_URL}/field_goal_attempts_full.csv",
+    usecols=["kick_distance", "wind", "temp"],
+)
+
+print(f"Field goal attempts: {numeric.shape[0]:,}")
+print(f"Matched circumstances: {matched.shape[0]:,}")
+display(numeric.describe().round(1))
+
+del numeric
+```
+
+The summary below shows how many field goal attempts made it into the dataset, how many matched circumstances I could compare, and the basic distributions of kick distance, wind, and temperature. The weather summaries are useful context for the analysis, but not every kick has all of these values recorded.
+
+## Overall make rates
+
+```{python}
+overall["timeout_label"] = (
+    overall["defensive_timeout_before_kick"]
+    .astype(str)
+    .str.lower()
+    .map({"false": "No defensive timeout", "true": "Defensive timeout"})
+)
+
+overall = overall.set_index("timeout_label").reindex(
+    ["No defensive timeout", "Defensive timeout"]
+)
+
+fig, ax = plt.subplots(figsize=(6, 4))
+bars = ax.bar(
+    overall.index,
+    overall["make_rate"],
+    color=["steelblue", "darkorange"],
+)
+
+ax.set_title("Field goal make rate by preceding defensive timeout")
+ax.set_ylabel("Make rate")
+ax.yaxis.set_major_formatter(PercentFormatter(1))
+ax.set_ylim(0, 1)
+
+for bar, (_, row) in zip(bars, overall.iterrows()):
+    ax.text(
+        bar.get_x() + bar.get_width() / 2,
+        bar.get_height() + 0.02,
+        f"{row['make_rate']:.1%} (n={int(row['attempts'])})",
+        ha="center",
+    )
+
+plt.tight_layout()
+plt.show()
+plt.close(fig)
+```
+
+This first graph compares the make rate for kicks preceded by a defensive timeout with the rate for other kicks. It gives a useful starting point, but it does not account for differences in distance, game situation, or weather. So, by itself, it cannot tell us whether the timeout caused a change in the kick’s outcome.
+
+## Make rates by kick distance
+
+```{python}
+distance_rows = by_group.loc[
+    by_group["feature"].eq("Kick distance")
+].copy()
+
+distance_rows["timeout_label"] = (
+    distance_rows["defensive_timeout_before_kick"]
+    .astype(str)
+    .str.lower()
+    .map({"false": "No timeout", "true": "Timeout"})
+)
+
+distance_rates = distance_rows.pivot(
+    index="category",
+    columns="timeout_label",
+    values="make_rate",
+)
+
+distance_order = [
+    "30 yards or less",
+    "31–40",
+    "41–50",
+    "51–60",
+    "Over 60",
+]
+distance_rates = distance_rates.reindex(distance_order)
+
+fig, ax = plt.subplots(figsize=(8, 4))
+distance_rates.plot(
+    kind="bar",
+    ax=ax,
+    color=["steelblue", "darkorange"],
+)
+
+ax.set_title("Field goal make rate by kick distance")
+ax.set_xlabel("Kick distance")
+ax.set_ylabel("Make rate")
+ax.yaxis.set_major_formatter(PercentFormatter(1))
+ax.set_ylim(0, 1)
+ax.legend(title="")
+plt.xticks(rotation=0)
+plt.tight_layout()
+plt.show()
+plt.close(fig)
+```
+
+Kick distance matters because longer field goals are generally more difficult to make. This graph separates the attempts into distance groups, making it easier to see whether the overall comparison looks different across shorter and longer kicks. Some groups may have only a small number of attempts, especially when a defensive timeout came right before the kick, so their rates can shift a lot from just one kick.
+
+## Matched circumstances
+
+```{python}
+difference = pd.to_numeric(
+    matched["make_rate_difference_percentage_points"],
+    errors="coerce",
+).dropna()
+
+below_zero = int((difference < 0).sum())
+zero_or_above = int((difference >= 0).sum())
+total = len(difference)
+
+direction_counts = pd.Series(
+    {
+        "Below 0\n(timeout group lower)": below_zero,
+        "0 or above\n(timeout group equal or higher)": zero_or_above,
+    }
+)
+
+fig, ax = plt.subplots(figsize=(7, 4))
+bars = ax.bar(
+    direction_counts.index,
+    direction_counts.values,
+    color=["darkorange", "steelblue"],
+)
+
+ax.set_title(f"Make-rate difference across {total} matched circumstances")
+ax.set_ylabel("Number of circumstances")
+
+for bar, count in zip(bars, direction_counts.values):
+    percent = count / total if total else 0
+    ax.text(
+        bar.get_x() + bar.get_width() / 2,
+        bar.get_height() + 0.3,
+        f"{count} ({percent:.1%})",
+        ha="center",
+    )
+
+plt.tight_layout()
+plt.show()
+plt.close(fig)
+
+print(f"Below 0: {below_zero} of {total} ({below_zero / total:.1%})")
+print(
+    f"0 or above: {zero_or_above} of {total} "
+    f"({zero_or_above / total:.1%})"
+)
+```
+
+For this comparison, I grouped kicks that had the same kicker, exact kick distance, home or away status, time until the end of the half, score state, wind group, and stadium roof. The chart counts how many of those matched circumstances had a lower make rate in the timeout group and how many had an equal or higher rate. Each bar represents a circumstance, not an individual kick. A value below zero means that kicks preceded by a defensive timeout had a lower make rate than kicks without one in that matched group.
+
+## Limitations
+
+A timeout right before a field goal is only a proxy for icing the kicker. The data show which team took the timeout, but they do not show the coach’s intent; a timeout could have been called for another reason. The matched analysis also leaves out circumstances that do not include both timeout and no-timeout attempts, and the remaining groups may have few kicks. Finally, this is an observational comparison. Matching on several variables helps make the groups more similar, but it cannot account for every factor that might affect a kick, so the results do not prove that a timeout caused a kick to be missed.
+
+## Resources and code
+
+- [nflreadpy documentation](https://nflreadpy.nflverse.com/)
+- [nflverse play-by-play data dictionary](https://nflreadr.nflverse.com/articles/dictionary_pbp.html)
+- [Data acquisition and analysis repository](https://github.com/alliemcd/data_acquisition_blog)

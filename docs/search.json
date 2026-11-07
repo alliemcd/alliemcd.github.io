@@ -74,7 +74,7 @@
     "href": "index.html",
     "title": "Allie McDonald",
     "section": "",
-    "text": "This site contains tutorials and projects created for STAT 386.\n\n\n\nMatplotlib: Data Visualization in Python"
+    "text": "This site contains tutorials and projects created for STAT 386.\n\n\n\nMatplotlib: Data Visualization in Python\nIcing the Kicker: Data Acquisition"
   },
   {
     "objectID": "index.html#tutorials",
@@ -82,5 +82,82 @@
     "title": "Allie McDonald",
     "section": "",
     "text": "Matplotlib: Data Visualization in Python"
+  },
+  {
+    "objectID": "posts/data_acquisition.html",
+    "href": "posts/data_acquisition.html",
+    "title": "Does Icing the Kicker Work?",
+    "section": "",
+    "text": "It’s a fall weekend, so naturally my sister, Audrey, and I are watching football. With under two minutes remaining in the game, the offense drives down the field to set up a game winning field goal. As the kicker takes the field, the defensive team calls a timeout. This is classically known as “icing the kicker” or giving the kicker extra time to think about the weight of his kick. The opposing coach hopes that this will cause just enough of a mental shift to make a routine a little bit more difficult for the kicker to knock the ball through the uprights. As we watch the kicker take a few warm up kicks, my sister Audrey remarks, “Does icing the kicker actually work?”. We don’t see a coach using one of their timeouts to ice the kicker in every game, but we do see it. Is there any evidence that it actually impacts the kick? The question explored in this analysis is “Does icing a kicker impact the probability of the field goal being converted?”. Icing the kicker is defined in this analysis as a timeout called by the defensive team immediately preceding a field goal attempt."
+  },
+  {
+    "objectID": "posts/data_acquisition.html#motivation-and-question",
+    "href": "posts/data_acquisition.html#motivation-and-question",
+    "title": "Does Icing the Kicker Work?",
+    "section": "",
+    "text": "It’s a fall weekend, so naturally my sister, Audrey, and I are watching football. With under two minutes remaining in the game, the offense drives down the field to set up a game winning field goal. As the kicker takes the field, the defensive team calls a timeout. This is classically known as “icing the kicker” or giving the kicker extra time to think about the weight of his kick. The opposing coach hopes that this will cause just enough of a mental shift to make a routine a little bit more difficult for the kicker to knock the ball through the uprights. As we watch the kicker take a few warm up kicks, my sister Audrey remarks, “Does icing the kicker actually work?”. We don’t see a coach using one of their timeouts to ice the kicker in every game, but we do see it. Is there any evidence that it actually impacts the kick? The question explored in this analysis is “Does icing a kicker impact the probability of the field goal being converted?”. Icing the kicker is defined in this analysis as a timeout called by the defensive team immediately preceding a field goal attempt."
+  },
+  {
+    "objectID": "posts/data_acquisition.html#data-source-and-ethical-considerations",
+    "href": "posts/data_acquisition.html#data-source-and-ethical-considerations",
+    "title": "Does Icing the Kicker Work?",
+    "section": "Data source and ethical considerations",
+    "text": "Data source and ethical considerations\nThe data used in this analysis is from the nflverse, a complete play by play and other data from all NFL games. nflverse is hosted in a public GitHub and is a community project. nflreadpy is a python package created by nflverse to deliver the NFL data directly."
+  },
+  {
+    "objectID": "posts/data_acquisition.html#how-i-curated-the-dataset",
+    "href": "posts/data_acquisition.html#how-i-curated-the-dataset",
+    "title": "Does Icing the Kicker Work?",
+    "section": "How I curated the dataset",
+    "text": "How I curated the dataset\nnflverse contains extremely dense and extensive data, including play-by-play data for every NFL game. For this analysis, I focused on the 10 seasons from 2016 through 2025.\nI selected variables that describe each game and play, the teams involved, the kicker, the kick distance and result, and the game situation. I also kept weather and stadium variables, including wind, temperature, roof, and weather conditions, so I could compare kicks in similar circumstances. After sorting the plays within each game, I kept only field goal attempts. The final dataset has one row per attempt.\nI defined a defensive timeout before a kick as a timeout recorded on the play immediately before the field goal, taken by the team defending against the kick. In the data, I compared the previous play’s timeout_team with the field goal attempt’s defteam. If they matched, I marked the attempt as having a defensive timeout before it. This is my working definition of “icing the kicker”; the data show which team took the timeout, but not why they took it.\nThe code and analysis are in my separate data repository: https://github.com/alliemcd/data_acquisition_blog/tree/main/data"
+  },
+  {
+    "objectID": "posts/data_acquisition.html#dataset-overview",
+    "href": "posts/data_acquisition.html#dataset-overview",
+    "title": "Does Icing the Kicker Work?",
+    "section": "Dataset overview",
+    "text": "Dataset overview\n\n\nField goal attempts: 10,731\nMatched circumstances: 16\n\n\n\n\n\n\n\n\n\nkick_distance\ntemp\nwind\n\n\n\n\ncount\n10731.0\n6819.0\n6819.0\n\n\nmean\n38.9\n58.1\n8.1\n\n\nstd\n10.4\n17.4\n5.0\n\n\nmin\n18.0\n-4.0\n0.0\n\n\n25%\n30.0\n45.0\n5.0\n\n\n50%\n39.0\n59.0\n7.0\n\n\n75%\n48.0\n72.0\n11.0\n\n\nmax\n70.0\n97.0\n71.0\n\n\n\n\n\n\n\nThe summary below shows how many field goal attempts made it into the dataset, how many matched circumstances I could compare, and the basic distributions of kick distance, wind, and temperature. The weather summaries are useful context for the analysis, but not every kick has all of these values recorded."
+  },
+  {
+    "objectID": "posts/data_acquisition.html#overall-make-rates",
+    "href": "posts/data_acquisition.html#overall-make-rates",
+    "title": "Does Icing the Kicker Work?",
+    "section": "Overall make rates",
+    "text": "Overall make rates\n\n\n\n\n\n\n\n\n\nThis first graph compares the make rate for kicks preceded by a defensive timeout with the rate for other kicks. It gives a useful starting point, but it does not account for differences in distance, game situation, or weather. So, by itself, it cannot tell us whether the timeout caused a change in the kick’s outcome."
+  },
+  {
+    "objectID": "posts/data_acquisition.html#make-rates-by-kick-distance",
+    "href": "posts/data_acquisition.html#make-rates-by-kick-distance",
+    "title": "Does Icing the Kicker Work?",
+    "section": "Make rates by kick distance",
+    "text": "Make rates by kick distance\n\n\n\n\n\n\n\n\n\nKick distance matters because longer field goals are generally more difficult to make. This graph separates the attempts into distance groups, making it easier to see whether the overall comparison looks different across shorter and longer kicks. Some groups may have only a small number of attempts, especially when a defensive timeout came right before the kick, so their rates can shift a lot from just one kick."
+  },
+  {
+    "objectID": "posts/data_acquisition.html#matched-circumstances",
+    "href": "posts/data_acquisition.html#matched-circumstances",
+    "title": "Does Icing the Kicker Work?",
+    "section": "Matched circumstances",
+    "text": "Matched circumstances\n\n\n\n\n\n\n\n\n\nBelow 0: 2 of 16 (12.5%)\n0 or above: 14 of 16 (87.5%)\n\n\nFor this comparison, I grouped kicks that had the same kicker, exact kick distance, home or away status, time until the end of the half, score state, wind group, and stadium roof. The chart counts how many of those matched circumstances had a lower make rate in the timeout group and how many had an equal or higher rate. Each bar represents a circumstance, not an individual kick. A value below zero means that kicks preceded by a defensive timeout had a lower make rate than kicks without one in that matched group."
+  },
+  {
+    "objectID": "posts/data_acquisition.html#limitations",
+    "href": "posts/data_acquisition.html#limitations",
+    "title": "Does Icing the Kicker Work?",
+    "section": "Limitations",
+    "text": "Limitations\nA timeout right before a field goal is only a proxy for icing the kicker. The data show which team took the timeout, but they do not show the coach’s intent; a timeout could have been called for another reason. The matched analysis also leaves out circumstances that do not include both timeout and no-timeout attempts, and the remaining groups may have few kicks. Finally, this is an observational comparison. Matching on several variables helps make the groups more similar, but it cannot account for every factor that might affect a kick, so the results do not prove that a timeout caused a kick to be missed."
+  },
+  {
+    "objectID": "posts/data_acquisition.html#resources-and-code",
+    "href": "posts/data_acquisition.html#resources-and-code",
+    "title": "Does Icing the Kicker Work?",
+    "section": "Resources and code",
+    "text": "Resources and code\n\nnflreadpy documentation\nnflverse play-by-play data dictionary\nData acquisition and analysis repository"
+  },
+  {
+    "objectID": "index.html#posts",
+    "href": "index.html#posts",
+    "title": "Allie McDonald",
+    "section": "",
+    "text": "Matplotlib: Data Visualization in Python\nIcing the Kicker: Data Acquisition"
   }
 ]
