@@ -116,7 +116,7 @@
     "href": "posts/data_acquisition.html#dataset-overview",
     "title": "Does Icing the Kicker Work?",
     "section": "Dataset overview",
-    "text": "Dataset overview\n\n\nField goal attempts: 10,731\nMatched circumstances: 16\n\n\n\n\n\n\n\n\n\nkick_distance\ntemp\nwind\n\n\n\n\ncount\n10731.0\n6819.0\n6819.0\n\n\nmean\n38.9\n58.1\n8.1\n\n\nstd\n10.4\n17.4\n5.0\n\n\nmin\n18.0\n-4.0\n0.0\n\n\n25%\n30.0\n45.0\n5.0\n\n\n50%\n39.0\n59.0\n7.0\n\n\n75%\n48.0\n72.0\n11.0\n\n\nmax\n70.0\n97.0\n71.0\n\n\n\n\n\n\n\nThe summary below shows how many field goal attempts made it into the dataset, how many matched circumstances I could compare, and the basic distributions of kick distance, wind, and temperature. The weather summaries are useful context for the analysis, but not every kick has all of these values recorded."
+    "text": "Dataset overview\n\n\nField goal attempts: 10,731\nMatched circumstances: 68\n\n\n\n\n\n\n\n\n\nkick_distance\ntemp\nwind\n\n\n\n\ncount\n10731.0\n6819.0\n6819.0\n\n\nmean\n38.9\n58.1\n8.1\n\n\nstd\n10.4\n17.4\n5.0\n\n\nmin\n18.0\n-4.0\n0.0\n\n\n25%\n30.0\n45.0\n5.0\n\n\n50%\n39.0\n59.0\n7.0\n\n\n75%\n48.0\n72.0\n11.0\n\n\nmax\n70.0\n97.0\n71.0\n\n\n\n\n\n\n\nThe summary below shows how many field goal attempts made it into the dataset, how many matched circumstances I could compare, and the basic distributions of kick distance, wind, and temperature. The weather summaries are useful context for the analysis, but not every kick has all of these values recorded."
   },
   {
     "objectID": "posts/data_acquisition.html#overall-make-rates",
@@ -137,7 +137,7 @@
     "href": "posts/data_acquisition.html#matched-circumstances",
     "title": "Does Icing the Kicker Work?",
     "section": "Matched circumstances",
-    "text": "Matched circumstances\n\n\n\n\n\n\n\n\n\nBelow 0: 2 of 16 (12.5%)\n0 or above: 14 of 16 (87.5%)\n\n\nFor this comparison, I grouped kicks that had the same kicker, exact kick distance, home or away status, time until the end of the half, score state, wind group, and stadium roof. The chart counts how many of those matched circumstances had a lower make rate in the timeout group and how many had an equal or higher rate. Each bar represents a circumstance, not an individual kick. A value below zero means that kicks preceded by a defensive timeout had a lower make rate than kicks without one in that matched group."
+    "text": "Matched circumstances\n\n\n\n\n\n\n\n\n\nBelow 0: 8 of 68 (11.8%)\n0 or above: 60 of 68 (88.2%)\n\n\nFor this comparison, I grouped kicks that had the same kicker, exact kick distance, home or away status, time until the end of the half, score state, wind group, and stadium roof. The chart counts how many of those matched circumstances had a lower make rate in the timeout group and how many had an equal or higher rate. Each bar represents a circumstance, not an individual kick. A value below zero means that kicks preceded by a defensive timeout had a lower make rate than kicks without one in that matched group."
   },
   {
     "objectID": "posts/data_acquisition.html#limitations",
