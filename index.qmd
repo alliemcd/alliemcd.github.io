@@ -10,3 +10,4 @@ This site contains tutorials and projects created for STAT 386.
 
 - [Matplotlib: Data Visualization in Python](posts/matplotlib-tutorial.html)
 - [Icing the Kicker: Data Acquisition](posts/data_acquisition.html)
+- [Book Reflection: *Invisible Women: Exposing Data Bias in a World Designed for Men*](posts/book_reflection.html)

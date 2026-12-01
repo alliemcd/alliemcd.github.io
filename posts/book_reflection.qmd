@@ -1,0 +1,51 @@
+---
+title: "Seeing the Data Gap: Reflections on *Invisible Women*"
+author: "Allie McDonald"
+date: last-modified
+---
+
+# Seeing the Data Gap: Reflections on *Invisible Women*
+
+Caroline Criado Perez’s *Invisible Women: Data Bias in a World Designed for Men* was an eye-opening book about how data influences our everyday lives. I knew women were disadvantaged in many parts of the world, but the book gave detailed examples of how the way we collect and evaluate data can reinforce those disadvantages. It also showed how better data could help make everyday systems work for women as well as men.
+
+## What I Learned
+
+The book begins by explaining how damaging the “default male” can be. When men, especially white men, have historically held more power as lawmakers, household decision-makers, researchers, and designers, their experiences can come to be treated as universal. This can happen intentionally, but it can also happen without anyone noticing. Perez calls the result a “gender data gap”: women’s experiences and needs are often missing from the information used to make decisions (3).
+
+The book’s first section shows how this gap affects everyday life, including transportation. As a woman, I have experienced some of the fears that can change how I move through public spaces, such as changing my route or avoiding certain paths after dark. Perez also describes how women’s travel often includes several stops for caregiving and errands, while transportation planning has often focused on a more direct commute. In the chapter “Can Snow-Clearing Be Sexist?”, she describes how a Swedish town changed its snow-clearing priorities after looking at how men and women used transportation differently (29).
+
+I had not realized that there could be practical solutions to problems women face—or that data collection can make those problems seem unimportant. If officials do not collect information about women’s experiences, they may not see evidence that a change is needed. That does not mean every decision-maker is deliberately ignoring women. It does mean that a system can keep overlooking women when the data used to guide it does the same.
+
+This pattern continues throughout the book in discussions of work, design, health care, public life, and disasters. [See Parts II–VI for examples; add page numbers for the chapters you discuss.] Being aware of the default male perspective can lead to changes that make life safer and more accessible for women. When women are able to contribute more fully, the benefits can reach everyone.
+
+## What This Means for Data Science and Professional Practice
+
+Data scientists make decisions about what to study, how to collect information, and how to evaluate results. Those choices affect whether a study describes the people it is meant to serve. Perez argues that people can be less objective when they assume they are already free from bias. She writes, "Studeies have shown that a belief in your own personal objectivity, or a belief that you are not sexist, makes you less objective and more likely to behave in a sexist way"(94).
+
+Being aware of missing data is a first step, but it is also important to include different perspectives in the decisions that shape a study. That could mean bringing women into the research and design process, asking who is missing from a dataset, and taking the time to collect information that reflects the people affected. A study should aim to tell the whole story, rather than treating one group’s experience as the default.
+
+One example is medical research. Imagine a data scientist studying the effects of a medication. Differences between people can involve more than body size; sex-related differences in hormones, metabolism, immune responses, and other biological processes may also matter. Perez describes how women have often been excluded from medical research or studied during the early follicular phase of the menstrual cycle, when hormone levels are relatively low. This can make it harder to understand whether a medication’s effects change during other phases of the cycle (204).
+
+A study based on limited data may offer a convenient answer without showing how well that answer applies to the people who will use the medication. Differences that seem small during a study could matter for someone’s health. This is why researchers need to consider which groups are represented and whether the study design can reveal meaningful differences.
+
+As a future data scientist and a woman, I can pay attention to whose perspectives are missing and advocate for those perspectives to be heard. That can feel intimidating, but the absence of women’s voices can have real consequences. When planning a study, I can ask whether people from different groups might experience the issue differently and whether the data can show those differences.
+
+I used to think that separating data by sex was negative or unimportant because we are all human. I now see that looking at differences across groups can make an analysis more accurate. If groups are affected differently, combining them too early could hide that pattern. Separating the data can reveal a more complete picture and help people develop better solutions.
+
+## What I Want to Carry Forward
+
+This book also made me consider what I want to carry into my life outside of work. It made me think about how important—and often underrepresented—my own perspective can be. I want to avoid censoring my experiences or steering away from topics that might feel uncomfortable to discuss. It is easy for me to assume that other people understand the female perspective, even when they have not had the same experiences.
+
+I am also more aware of where I might be missing perspective. At BYU, most of the people I interact with are white members of the Church. As a white woman, I see the world from my own position, and that does not tell me everything about how other people experience it. I can ask myself what I might be overlooking and reconsider the systems I use every day. Other people may experience or use those systems differently because of their circumstances.
+
+## A Question I Still Have
+
+After reading the book, I have a broader perspective on the problems and some of the ways they might be addressed. My biggest question is who is responsible for making sure change happens. Is it data scientists, lawmakers, funders, or all of them? Each person may be able to improve part of the problem, but if we know where many of these issues come from, why is lasting change so difficult? What would make that change accountable and beneficial to the people who need it most?
+
+## Conclusion
+
+Reading *Invisible Women* gave me a new perspective on how data shapes women’s everyday lives, health, and safety. Thoughtful data science can help identify problems that have been overlooked and support better solutions. The book has made me think more carefully about differences between people’s experiences and the danger of treating one perspective as universal. I do not expect one checklist or analysis to capture everyone’s experience, but I can begin by asking: whose perspective is missing, and how can we include it?
+
+## References
+
+Criado Perez, Caroline. *Invisible Women: Data Bias in a World Designed for Men*. Abrams Press, 2019.
